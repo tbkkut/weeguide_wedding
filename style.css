@@ -17,14 +17,12 @@
 .opening{isolation:isolate}
 .opening .intro-center{z-index:3}
 .opening .envelope.is-open{filter:drop-shadow(0 18px 24px #53789e66)}
-.envelope-flap { backface-visibility: hidden; }
-.envelope-front { transition: opacity .5s ease .28s; }
-.envelope.is-open .envelope-front { opacity: 0; }
-.envelope.is-open .letter { transition-delay: .25s; }
-.opening.wow-opening .intro-center{animation:wowIntroSwell 3.3s ease-in-out both}
-@keyframes wowIntroSwell{
-  0%,12%{transform:scale(1)}
-  100%{transform:scale(1.035)}
+.envelope.is-open .wax { transition: opacity .18s ease-out; }
+.envelope.is-open .envelope-flap {
+  transition: transform .63s ease-in-out .15s, z-index 0s linear .47s;
+}
+.envelope.is-open .letter {
+  transition: transform .9s cubic-bezier(.22, .61, .36, 1) .78s;
 }
 .wow-overlay{position:fixed;inset:0;z-index:100;pointer-events:none;overflow:hidden;contain:layout style paint}
 .wow-flare{
@@ -87,13 +85,13 @@
   55%{opacity:1;transform:translate(-50%,-50%) translate(var(--dx),var(--dy)) scale(1.15) rotate(45deg)}
   100%{opacity:0;transform:translate(-50%,-50%) translate(calc(var(--dx) * 1.1),calc(var(--dy) - 30px)) scale(.5) rotate(90deg)}
 }
-.opening.wow-transition{opacity:0;transform:scale(1.045);filter:blur(13px);transition:opacity .95s,transform .95s,filter .95s}
+.opening.wow-transition{opacity:0;transition:opacity .95s ease}
 @media(max-width:520px){.wow-flower{filter:drop-shadow(0 4px 5px #517da330)}}
 @media(prefers-reduced-motion:reduce){
-  .opening.wow-opening .intro-center,.wow-flare,.wow-ring,.wow-flower,.wow-petal,.wow-glitter{animation:none!important}
+  .wow-flare,.wow-ring,.wow-flower,.wow-petal,.wow-glitter{animation:none!important}
   .wow-overlay{display:none!important}
-  .envelope-flap,.envelope-front,.envelope.is-open .letter,.wax{transition:none}
-  .opening.wow-transition{transition:none!important;filter:none!important;transform:none!important}
+  .envelope.is-open .envelope-flap,.envelope.is-open .letter,.envelope.is-open .wax{transition:none}
+  .opening.wow-transition{transition:none}
 }
 
 /* Wedding soundtrack control — displayed after opening the invitation */
