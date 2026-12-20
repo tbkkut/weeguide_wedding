@@ -98,6 +98,16 @@
 .music-toggle[hidden]{display:none!important}
 .music-toggle:focus-visible{outline:3px solid #87b1e0;outline-offset:3px}
 
+.rsvp-form > label[hidden] { display: none; }
+#rsvpError {
+  margin: 0;
+  padding: 10px;
+  border-radius: 9px;
+  background: #fff1f0;
+  color: #842c26;
+  text-align: center;
+}
+
 .wedding-schedule {
   scroll-margin-top: 65px;
 }

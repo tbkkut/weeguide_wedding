@@ -151,16 +151,51 @@ document.querySelectorAll('.gallery-thumb').forEach(button => {
   });
 });
 
-document.querySelectorAll('input[name="attendance"]').forEach(input => {
-  input.addEventListener('change', () => {
-    document.getElementById('guestCountGroup').hidden =
-      document.querySelector('input[name="attendance"]:checked').value === 'no';
-  });
-});
+const rsvpForm = document.getElementById('rsvpForm');
+const rsvpName = rsvpForm.elements.guestName;
+const attendance = rsvpForm.elements.attendance;
+const guestCountGroup = document.getElementById('guestCountGroup');
+const rsvpSubmit = rsvpForm.querySelector('button[type="submit"]');
+const rsvpSuccess = document.getElementById('rsvpSuccess');
+const rsvpError = document.getElementById('rsvpError');
 
-document.getElementById('rsvpForm').addEventListener('submit', event => {
+function syncGuestCount() {
+  guestCountGroup.hidden = attendance.value === 'no';
+}
+
+syncGuestCount();
+rsvpForm.addEventListener('change', syncGuestCount);
+rsvpName.addEventListener('input', () => rsvpName.setCustomValidity(''));
+
+rsvpForm.addEventListener('submit', async event => {
   event.preventDefault();
-  // Preview only. No data is submitted or stored.
-  document.getElementById('rsvpSuccess').hidden = false;
+  if (rsvpSubmit.disabled) return;
+
+  const guestName = rsvpName.value.trim();
+  if (!guestName) {
+    rsvpName.setCustomValidity('กรุณากรอกชื่อ - นามสกุล');
+    rsvpName.reportValidity();
+    return;
+  }
+
+  const attending = attendance.value === 'yes';
+  const guestCount = attending ? Number(rsvpForm.elements.guests.value) : 0;
+  rsvpSubmit.disabled = true;
+  rsvpSubmit.textContent = 'กำลังบันทึกคำตอบ…';
+  rsvpError.hidden = true;
+
+  try {
+    const { saveRsvp } = await import('./rsvp.js');
+    await saveRsvp({ guestName, attending, guestCount });
+    rsvpSubmit.textContent = 'ส่งคำตอบแล้ว';
+    rsvpSuccess.hidden = false;
+  } catch (error) {
+    rsvpError.textContent = error.code === 'permission-denied'
+      ? 'ระบบยังไม่เปิดรับคำตอบ กรุณาลองใหม่ภายหลัง'
+      : 'บันทึกคำตอบไม่สำเร็จ กรุณาตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง';
+    rsvpError.hidden = false;
+    rsvpSubmit.textContent = 'ส่งคำตอบ RSVP ♡';
+    rsvpSubmit.disabled = false;
+  }
 });
 

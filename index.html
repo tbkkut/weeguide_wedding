@@ -199,10 +199,10 @@
               <label><input type="radio" name="attendance" value="yes" checked> ยินดีเข้าร่วมงาน</label>
               <label><input type="radio" name="attendance" value="no"> ไม่สะดวกเข้าร่วมงาน</label>
             </fieldset>
-            <label id="guestCountGroup">จำนวนผู้เข้าร่วม<select name="guests"><option>1 คน</option><option>2 คน</option><option>3 คน</option><option>4 คน</option><option>5 คน</option></select></label>
+            <label id="guestCountGroup">จำนวนผู้เข้าร่วม<select name="guests"><option value="1">1 คน</option><option value="2">2 คน</option><option value="3">3 คน</option><option value="4">4 คน</option><option value="5">5 คน</option></select></label>
             <button type="submit" class="button button-primary">ส่งคำตอบ RSVP ♡</button>
-            <p id="rsvpSuccess" class="form-success" hidden>ขอบคุณสำหรับการตอบรับคำเชิญ ♡</p>
-            <p class="small-note">แบบฟอร์มตัวอย่าง ยังไม่ส่งหรือบันทึกข้อมูลจริง</p>
+            <p id="rsvpSuccess" class="form-success" role="status" hidden>บันทึกคำตอบแล้ว ขอบคุณสำหรับการตอบรับคำเชิญ ♡</p>
+            <p id="rsvpError" role="alert" hidden></p>
           </form>
         </div>
       </section>
