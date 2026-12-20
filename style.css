@@ -98,6 +98,30 @@
 .music-toggle[hidden]{display:none!important}
 .music-toggle:focus-visible{outline:3px solid #87b1e0;outline-offset:3px}
 
+.countdown {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.countdown > div {
+  padding: clamp(12px, 3vw, 24px) 4px;
+  border-color: #c0d3e8;
+  border-radius: 14px;
+  background: linear-gradient(165deg, #fffdfa, #f1f7fe);
+  box-shadow: inset 0 1px 0 #fff, 0 6px 14px #7d9dbc24;
+}
+
+.countdown strong {
+  font: 500 clamp(27px, 6vw, 48px)/1 'Playfair Display', serif;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--navy);
+}
+
+.countdown span {
+  display: block;
+  margin-top: 10px;
+  color: #725936;
+}
+
 .gallery-view {
   touch-action: pan-y pinch-zoom;
 }
