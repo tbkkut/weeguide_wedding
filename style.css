@@ -143,6 +143,12 @@
   touch-action: pan-y pinch-zoom;
 }
 
+.gallery-view img {
+  height: clamp(320px, 110vw, 530px);
+  height: clamp(240px, min(110vw, 68svh), 530px);
+  object-fit: contain;
+}
+
 .falling-petals {
   position: fixed;
   inset: 0;
