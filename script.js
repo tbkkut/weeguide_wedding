@@ -144,6 +144,7 @@ updateCountdown();
 window.setInterval(updateCountdown, 1000);
 
 const galleryMain = document.getElementById('galleryMain');
+const galleryView = galleryMain.closest('.gallery-view');
 const galleryThumbs = Array.from(document.querySelectorAll('.gallery-thumb'));
 let galleryIndex = galleryThumbs.findIndex(button => button.classList.contains('active'));
 let gallerySwipe = null;
@@ -165,26 +166,28 @@ galleryThumbs.forEach((button, index) => {
   button.addEventListener('click', () => selectGalleryPhoto(index));
 });
 
-galleryMain.addEventListener('pointerdown', event => {
-  gallerySwipe = event.pointerType === 'touch' && event.isPrimary
-    ? { id: event.pointerId, x: event.clientX, y: event.clientY }
-    : null;
-});
+galleryView.addEventListener('touchstart', event => {
+  gallerySwipe = event.touches.length === 1 ? event.touches[0] : null;
+}, { passive: true });
 
-galleryMain.addEventListener('pointercancel', () => {
+galleryView.addEventListener('touchcancel', () => {
   gallerySwipe = null;
-});
+}, { passive: true });
 
-galleryMain.addEventListener('pointerup', event => {
-  if (gallerySwipe?.id !== event.pointerId) return;
-  const dx = event.clientX - gallerySwipe.x;
-  const dy = event.clientY - gallerySwipe.y;
+galleryView.addEventListener('touchend', event => {
+  const start = gallerySwipe;
   gallerySwipe = null;
+  if (!start || event.touches.length > 0) return;
 
-  if (Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+  const end = Array.from(event.changedTouches).find(touch => touch.identifier === start.identifier);
+  if (!end) return;
+  const dx = end.clientX - start.clientX;
+  const dy = end.clientY - start.clientY;
+
+  if (Math.abs(dx) >= 35 && Math.abs(dx) > Math.abs(dy) * 1.25) {
     selectGalleryPhoto(galleryIndex + (dx < 0 ? 1 : -1));
   }
-});
+}, { passive: true });
 
 const rsvpForm = document.getElementById('rsvpForm');
 const rsvpName = rsvpForm.elements.guestName;
