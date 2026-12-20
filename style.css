@@ -103,6 +103,16 @@
   max-width: 680px;
 }
 
+.venue-photo {
+  width: 100%;
+  max-width: 680px;
+  height: auto;
+  margin: 0 auto;
+  border: 7px solid white;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px #7595b434;
+}
+
 .venue .venue-information {
   padding: 25px 16px;
 }
