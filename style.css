@@ -116,6 +116,11 @@
   color: var(--navy);
 }
 
+.hero-date,
+.wedding-date {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
 .countdown span {
   display: block;
   margin-top: 10px;
