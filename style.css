@@ -98,6 +98,8 @@
 .music-toggle[hidden]{display:none!important}
 .music-toggle:focus-visible{outline:3px solid #87b1e0;outline-offset:3px}
 
+.hero-photo img { object-position: 56% 12%; }
+
 .countdown {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
