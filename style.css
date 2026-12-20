@@ -98,6 +98,10 @@
 .music-toggle[hidden]{display:none!important}
 .music-toggle:focus-visible{outline:3px solid #87b1e0;outline-offset:3px}
 
+.gallery-view {
+  touch-action: pan-y pinch-zoom;
+}
+
 .falling-petals {
   position: fixed;
   inset: 0;

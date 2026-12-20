@@ -143,12 +143,47 @@ function updateCountdown() {
 updateCountdown();
 window.setInterval(updateCountdown, 1000);
 
-document.querySelectorAll('.gallery-thumb').forEach(button => {
-  button.addEventListener('click', () => {
-    document.querySelectorAll('.gallery-thumb').forEach(other => other.classList.remove('active'));
-    button.classList.add('active');
-    document.getElementById('galleryMain').src = button.dataset.full;
+const galleryMain = document.getElementById('galleryMain');
+const galleryThumbs = Array.from(document.querySelectorAll('.gallery-thumb'));
+let galleryIndex = galleryThumbs.findIndex(button => button.classList.contains('active'));
+let gallerySwipe = null;
+
+function selectGalleryPhoto(index) {
+  galleryIndex = (index + galleryThumbs.length) % galleryThumbs.length;
+  galleryThumbs.forEach((button, buttonIndex) => {
+    const selected = buttonIndex === galleryIndex;
+    button.classList.toggle('active', selected);
+    button.setAttribute('aria-pressed', String(selected));
   });
+  const selected = galleryThumbs[galleryIndex];
+  galleryMain.src = selected.dataset.full;
+  galleryMain.alt = selected.getAttribute('aria-label') + ' ในแกลเลอรีงานแต่ง';
+}
+
+selectGalleryPhoto(galleryIndex);
+galleryThumbs.forEach((button, index) => {
+  button.addEventListener('click', () => selectGalleryPhoto(index));
+});
+
+galleryMain.addEventListener('pointerdown', event => {
+  gallerySwipe = event.pointerType === 'touch' && event.isPrimary
+    ? { id: event.pointerId, x: event.clientX, y: event.clientY }
+    : null;
+});
+
+galleryMain.addEventListener('pointercancel', () => {
+  gallerySwipe = null;
+});
+
+galleryMain.addEventListener('pointerup', event => {
+  if (gallerySwipe?.id !== event.pointerId) return;
+  const dx = event.clientX - gallerySwipe.x;
+  const dy = event.clientY - gallerySwipe.y;
+  gallerySwipe = null;
+
+  if (Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+    selectGalleryPhoto(galleryIndex + (dx < 0 ? 1 : -1));
+  }
 });
 
 const rsvpForm = document.getElementById('rsvpForm');
