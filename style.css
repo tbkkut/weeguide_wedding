@@ -22,7 +22,17 @@
   transition: transform .63s ease-in-out .15s, z-index 0s linear .47s;
 }
 .envelope.is-open .letter {
+  transform: translateY(calc(-100% - 20px));
   transition: transform .9s cubic-bezier(.22, .61, .36, 1) .78s;
+}
+
+.opening.is-opening .opening-names,
+.opening.is-opening .divider-art,
+.opening.is-opening .opening-subtitle,
+.opening.is-opening #openButton,
+.opening.is-opening .tap-hint {
+  opacity: 0;
+  transition: opacity .4s ease;
 }
 .wow-overlay{position:fixed;inset:0;z-index:100;pointer-events:none;overflow:hidden;contain:layout style paint}
 .wow-flare{
@@ -91,6 +101,7 @@
   .wow-flare,.wow-ring,.wow-flower,.wow-petal,.wow-glitter{animation:none!important}
   .wow-overlay{display:none!important}
   .envelope.is-open .envelope-flap,.envelope.is-open .letter,.envelope.is-open .wax{transition:none}
+  .opening.is-opening .intro-center > * { transition: none; }
   .opening.wow-transition{transition:none}
 }
 

@@ -111,6 +111,7 @@ function openInvitation() {
   startWeddingMusic();
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   openButton.disabled = true;
+  opening.classList.add('is-opening');
   envelope.classList.add('is-open');
   if (!reduceMotion) {
     window.setTimeout(floralBloomBurst, 1050);
