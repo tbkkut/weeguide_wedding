@@ -1,5 +1,5 @@
 // Wedding Invitation — Paweenuch & Kongkrit
-// Wedding: Sunday 17 January 2027 (Thailand). Ceremony time not confirmed.
+// The countdown ends at midnight on Sunday 17 January 2027 in Thailand.
 const WEDDING_DATE = new Date('2027-01-17T00:00:00+07:00');
 const opening = document.getElementById('opening');
 const website = document.getElementById('website');
