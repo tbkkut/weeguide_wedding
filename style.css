@@ -98,6 +98,47 @@
 .music-toggle[hidden]{display:none!important}
 .music-toggle:focus-visible{outline:3px solid #87b1e0;outline-offset:3px}
 
+.falling-petals {
+  position: fixed;
+  inset: 0;
+  z-index: 8;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.falling-petals span {
+  position: absolute;
+  top: -24px;
+  left: var(--lane);
+  width: 13px;
+  height: 18px;
+  border-radius: 75% 22% 70% 30%;
+  background: linear-gradient(145deg, #f4faff, #91b9e2);
+  animation: petal-fall var(--duration) linear var(--delay) infinite;
+}
+
+.falling-petals span:nth-child(even) {
+  width: 10px;
+  height: 14px;
+  background: linear-gradient(145deg, #fffdfa, #bed8f2);
+}
+
+@keyframes petal-fall {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+  12% { opacity: .55; }
+  45% { transform: translate(var(--drift), 46vh) rotate(140deg); }
+  80% { opacity: .55; }
+  100% { transform: translate(0, calc(100vh + 24px)) rotate(320deg); opacity: 0; }
+}
+
+@media (max-width: 520px) {
+  .falling-petals span:nth-child(even) { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .falling-petals { display: none; }
+}
+
 .venue .venue-layout {
   grid-template-columns: minmax(0, 1fr) auto;
   max-width: 680px;
