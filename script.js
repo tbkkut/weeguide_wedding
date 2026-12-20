@@ -1,6 +1,7 @@
 // Wedding Invitation — Paweenuch & Kongkrit
 // The countdown ends at midnight on Sunday 17 January 2027 in Thailand.
 const WEDDING_DATE = new Date('2027-01-17T00:00:00+07:00');
+const RSVP_CLOSES_AT = Date.parse('2027-01-15T00:00:00+07:00');
 const opening = document.getElementById('opening');
 const website = document.getElementById('website');
 const envelope = document.getElementById('envelope');
@@ -141,7 +142,10 @@ function updateCountdown() {
   });
 }
 updateCountdown();
-window.setInterval(updateCountdown, 1000);
+window.setInterval(() => {
+  updateCountdown();
+  if (!rsvpForm.hidden && Date.now() >= RSVP_CLOSES_AT) closeRsvp();
+}, 1000);
 
 const galleryMain = document.getElementById('galleryMain');
 const galleryView = galleryMain.closest('.gallery-view');
@@ -197,16 +201,26 @@ const rsvpSubmit = rsvpForm.querySelector('button[type="submit"]');
 const rsvpSuccess = document.getElementById('rsvpSuccess');
 const rsvpError = document.getElementById('rsvpError');
 
+function closeRsvp() {
+  rsvpForm.hidden = true;
+  document.getElementById('rsvpClosed').hidden = false;
+}
+
 function syncGuestCount() {
   guestCountGroup.hidden = attendance.value === 'no';
 }
 
 syncGuestCount();
+if (Date.now() >= RSVP_CLOSES_AT) closeRsvp();
 rsvpForm.addEventListener('change', syncGuestCount);
 rsvpName.addEventListener('input', () => rsvpName.setCustomValidity(''));
 
 rsvpForm.addEventListener('submit', async event => {
   event.preventDefault();
+  if (Date.now() >= RSVP_CLOSES_AT) {
+    closeRsvp();
+    return;
+  }
   if (rsvpSubmit.disabled) return;
 
   const guestName = rsvpName.value.trim();

@@ -200,6 +200,7 @@
   .venue-qr { justify-self: center; }
 }
 
+.rsvp-form[hidden],
 .rsvp-form > label[hidden] { display: none; }
 #rsvpError {
   margin: 0;
