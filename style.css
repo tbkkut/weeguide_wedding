@@ -98,6 +98,53 @@
 .music-toggle[hidden]{display:none!important}
 .music-toggle:focus-visible{outline:3px solid #87b1e0;outline-offset:3px}
 
+.venue .venue-layout {
+  grid-template-columns: minmax(0, 1fr) auto;
+  max-width: 680px;
+}
+
+.venue .venue-information {
+  padding: 25px 16px;
+}
+
+.venue-information h3 {
+  font-family: 'Noto Sans Thai', sans-serif;
+  letter-spacing: normal;
+}
+
+.venue-directions {
+  display: inline-block;
+  max-width: 100%;
+  margin-top: 8px;
+}
+
+.venue-qr {
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: white;
+  text-align: center;
+}
+
+.venue-qr img {
+  width: 152px;
+  max-width: 100%;
+  height: auto;
+  margin: auto;
+}
+
+.venue-qr figcaption {
+  margin-top: 4px;
+  color: var(--navy);
+  font-size: 12px;
+}
+
+@media (max-width: 520px) {
+  .venue .venue-layout { grid-template-columns: minmax(0, 1fr); }
+  .venue-qr { justify-self: center; }
+}
+
 .rsvp-form > label[hidden] { display: none; }
 #rsvpError {
   margin: 0;
