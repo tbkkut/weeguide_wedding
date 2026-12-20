@@ -104,6 +104,13 @@ function floralBloomBurst() {
   window.setTimeout(() => overlay.remove(), 4200);
 }
 
+function showWeddingWebsite() {
+  opening.hidden = true;
+  opening.style.display = 'none';
+  website.hidden = false;
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
 function openInvitation() {
   if (hasOpened) return;
   hasOpened = true;
@@ -112,19 +119,28 @@ function openInvitation() {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   openButton.disabled = true;
   envelope.classList.add('is-open');
-  if (!reduceMotion) {
-    opening.classList.add('wow-opening');
-    floralBloomBurst();
+  if (reduceMotion) {
+    window.setTimeout(showWeddingWebsite, 250);
+    return;
   }
+
+  opening.classList.add('wow-opening');
+  floralBloomBurst();
   window.setTimeout(() => {
-    opening.classList.add('wow-transition');
-  }, reduceMotion ? 200 : 2650);
-  window.setTimeout(() => {
-    opening.hidden = true;
-    opening.style.display = 'none';
-    website.hidden = false;
-    window.scrollTo({top:0,behavior:'instant'});
-  }, reduceMotion ? 250 : 3550);
+    const scene = document.getElementById('cupidScene');
+    if (!scene.querySelector('img').naturalWidth) {
+      opening.classList.add('wow-transition');
+      window.setTimeout(showWeddingWebsite, 950);
+      return;
+    }
+
+    scene.hidden = false;
+    window.setTimeout(() => {
+      showWeddingWebsite();
+      scene.classList.add('cupid-scene-exit');
+      window.setTimeout(() => { scene.hidden = true; }, 650);
+    }, 2200);
+  }, 1400);
 }
 openButton.addEventListener('click', openInvitation);
 envelope.addEventListener('click', openInvitation);
