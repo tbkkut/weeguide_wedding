@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600&family=Noto+Sans+Thai:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=blue-envelope-1">
-  <script src="script.js?v=photo-envelope-1" defer></script>
+  <link rel="stylesheet" href="style.css?v=blue-envelope-photo-2">
+  <script src="script.js?v=photo-envelope-2" defer></script>
 </head>
 <body>
   <audio id="weddingMusic" loop preload="none" src="wedding-music.mp3"></audio>
@@ -47,6 +47,12 @@
             </g>
           </svg>
           <span class="envelope-seal"><span>P</span><span>K</span></span>
+          <span class="envelope-photo envelope-photo-fallback">
+            <img src="assets/wedding-envelope-cover.webp" alt="" width="1254" height="1254">
+          </span>
+          <span class="envelope-photo envelope-photo-latest" id="envelopePhoto">
+            <img src="assets/wedding-envelope-pk.webp" alt="" width="1536" height="1024">
+          </span>
         </span>
       </button>
       <button id="openButton" class="button button-primary" type="button">OPEN INVITATION ♡</button>

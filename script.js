@@ -6,6 +6,14 @@ const opening = document.getElementById('opening');
 const website = document.getElementById('website');
 const envelope = document.getElementById('envelope');
 const openButton = document.getElementById('openButton');
+const envelopePhoto = document.querySelector('#envelopePhoto img');
+if (envelopePhoto) {
+  const showLatestEnvelope = () => {
+    if (envelopePhoto.naturalWidth > 0) envelope.classList.add('has-envelope-photo');
+  };
+  envelopePhoto.addEventListener('load', showLatestEnvelope);
+  showLatestEnvelope();
+}
 let hasOpened = false;
 const weddingMusic = document.getElementById('weddingMusic');
 const musicToggle = document.getElementById('musicToggle');

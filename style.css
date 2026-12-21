@@ -504,3 +504,51 @@
     font-size: 15px;
   }
 }
+/* Photographic envelope cover, with the original opening animation underneath. */
+.opening .envelope {
+  aspect-ratio: 1.6;
+}
+.envelope-photo {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  overflow: hidden;
+  pointer-events: none;
+  transition: opacity .3s ease;
+}
+.envelope-photo img {
+  position: absolute;
+  max-width: none;
+  object-fit: fill;
+}
+.envelope-photo-fallback {
+  clip-path: polygon(0 3.8%, 98.2% 0, 100% 97.3%, .5% 100%);
+}
+.envelope-photo-fallback img {
+  width: 125%;
+  height: 179%;
+  left: -9.5%;
+  top: -55.3%;
+}
+.envelope-photo-latest {
+  opacity: 0;
+  clip-path: inset(0);
+}
+.envelope-photo-latest img {
+  width: 113.44%;
+  height: 121.18%;
+  left: -6.72%;
+  top: -10.53%;
+}
+.envelope.has-envelope-photo .envelope-photo-latest { opacity: 1; }
+.envelope.has-envelope-photo .envelope-photo-fallback,
+.envelope.is-open .envelope-photo { opacity: 0; }
+.envelope.has-envelope-photo:not(.is-open) .envelope-photo-latest { opacity: 1; }
+.envelope.has-envelope-photo.is-open .envelope-photo-latest { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .envelope-photo { transition: none; }
+}
+/* Keep the illustrated opening layers hidden while the photo is closed. */
+.envelope:not(.is-open) .envelope-paper > :is(.envelope-back,.envelope-front,.envelope-flap,.envelope-sprig,.envelope-seal,.letter) {
+  visibility: hidden;
+}
