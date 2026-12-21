@@ -224,6 +224,29 @@
   line-height: 1.9;
 }
 
+.wedding-family-couple {
+  max-width: 660px;
+  margin: 24px auto 0;
+}
+.wedding-family-couple img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+.wedding-family-couple figcaption {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+  color: var(--navy);
+  font-size: clamp(13px, 3.5vw, 16px);
+}
+.wedding-family-couple strong {
+  display: block;
+  font: 500 clamp(24px, 5vw, 36px)/1.3 'Playfair Display', serif;
+}
+
 .wedding-theme { margin: 30px auto 0; text-align: center; }
 .wedding-theme .script-heading { font-size: clamp(36px, 6vw, 52px); }
 .wedding-theme-palette {
