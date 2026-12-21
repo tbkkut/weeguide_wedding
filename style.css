@@ -235,6 +235,7 @@
 .wedding-calendar .button { display: inline-block; margin-top: 12px; }
 .wedding-gift-qr { max-width: 290px; margin-inline: auto; }
 .wedding-gift-qr img { width: 100%; }
+.gift-slip-error { color: #842c26; text-align: center; }
 
 .story .polaroids img {
   aspect-ratio: 1;

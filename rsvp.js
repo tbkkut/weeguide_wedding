@@ -12,7 +12,9 @@ const firebaseConfig = {
   appId: '1:170772886424:web:4b8f8c60c1d54cae50b1ed'
 };
 
-const responses = collection(getFirestore(initializeApp(firebaseConfig)), 'rsvps');
+export const firebaseApp = initializeApp(firebaseConfig);
+export const db = getFirestore(firebaseApp);
+const responses = collection(db, 'rsvps');
 
 export function saveRsvp(response) {
   return addDoc(responses, { ...response, submittedAt: serverTimestamp() });

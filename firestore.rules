@@ -1,6 +1,29 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    match /weddingGifts/{giftId} {
+      allow create: if validGift(request.resource.data);
+      allow get: if isGiftAdmin();
+      allow list: if isGiftAdmin() && request.query.limit <= 10;
+
+      function isGiftAdmin() {
+        return request.auth != null
+          && get(/databases/$(database)/documents/giftAdmins/$(request.auth.uid)).data.enabled == true;
+      }
+
+      function validGift(data) {
+        let fields = ['senderName', 'amountSatang', 'slip', 'submittedAt'];
+        return data.keys().hasAll(fields) && data.keys().hasOnly(fields)
+          && data.senderName is string
+          && data.senderName.size() > 0 && data.senderName.size() <= 120
+          && data.amountSatang is int
+          && data.amountSatang > 0 && data.amountSatang <= 100000000
+          && data.slip is bytes
+          && data.slip.size() > 0 && data.slip.size() <= 600000
+          && data.submittedAt == request.time;
+      }
+    }
+
     match /rsvps/{responseId} {
       // Midnight at the start of 15 January 2027 in Thailand.
       allow create: if request.time < timestamp.date(2027, 1, 14) + duration.value(17, 'h')
