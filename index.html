@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600&family=Noto+Sans+Thai:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=seal-calendar-1">
-  <script src="script.js?v=seal-calendar-1" defer></script>
+  <link rel="stylesheet" href="style.css?v=photo-envelope-1">
+  <script src="script.js?v=photo-envelope-1" defer></script>
 </head>
 <body>
   <audio id="weddingMusic" loop preload="none" src="wedding-music.mp3"></audio>
@@ -27,12 +27,13 @@
       <img src="assets/floral-divider.svg" class="divider-art" alt="">
       <p class="opening-subtitle">A special invitation, just for you</p>
       <button class="envelope" id="envelope" aria-label="เปิดซองการ์ดแต่งงาน" type="button">
-        <div class="envelope-back"></div>
-        <div class="letter"><span>THE WEDDING OF</span><strong>Paweenuch<br>&amp; Kongkrit</strong><small>17 JANUARY 2027</small></div>
-        <div class="envelope-front"></div>
-        <div class="envelope-flap"></div>
-        <div class="wax" aria-hidden="true"><span>P<span class="wax-ampersand">&amp;</span>K</span></div>
-        <span class="envelope-bow" aria-hidden="true"><i></i><i></i><b></b></span>
+        <img class="envelope-cover" src="assets/wedding-envelope-cover.webp" width="1254" height="1254" alt="">
+        <span class="envelope-paper" aria-hidden="true">
+          <span class="envelope-back"></span>
+          <span class="letter"><img src="assets/wedding-hero.webp" width="1600" height="1067" alt=""></span>
+          <span class="envelope-front"></span>
+          <span class="envelope-flap"></span>
+        </span>
       </button>
       <button id="openButton" class="button button-primary" type="button">OPEN INVITATION ♡</button>
       <p class="tap-hint">TAP TO OPEN YOUR INVITATION</p>

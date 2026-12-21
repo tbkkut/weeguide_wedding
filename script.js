@@ -114,7 +114,7 @@ function openInvitation() {
   envelope.classList.add('is-open');
   if (!reduceMotion) {
     opening.classList.add('wow-opening');
-    floralBloomBurst();
+    window.setTimeout(floralBloomBurst, 850);
   }
   window.setTimeout(() => {
     opening.classList.add('wow-transition');
@@ -132,11 +132,15 @@ envelope.addEventListener('click', openInvitation);
 const calendarDay = document.querySelector('.calendar-wedding-day');
 if (calendarDay && 'IntersectionObserver' in window) {
   calendarDay.classList.add('calendar-heart-pending');
-  const calendarObserver = new IntersectionObserver(([entry], observer) => {
-    if (entry.intersectionRatio < .75) return;
-    calendarDay.classList.replace('calendar-heart-pending', 'calendar-heart-draw');
-    observer.disconnect();
-  }, { threshold: .75 });
+  const calendarObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.intersectionRatio >= .75) {
+        calendarDay.classList.replace('calendar-heart-pending', 'calendar-heart-draw');
+      } else if (!entry.isIntersecting) {
+        calendarDay.classList.replace('calendar-heart-draw', 'calendar-heart-pending');
+      }
+    }
+  }, { threshold: [0, .75] });
   calendarObserver.observe(calendarDay);
 }
 
