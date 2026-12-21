@@ -795,3 +795,120 @@
 .gift-form-panel form { text-align: start; }
 .gift-form-panel textarea { width: 100%; padding: 12px 14px; border: 1px solid #c9daed; border-radius: 9px; color: var(--navy); font: inherit; resize: vertical; }
 .gift-admin-wish { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+
+/* Guest forms */
+.guest-section {
+  --guest-border: #c9d9e8;
+  --guest-accent: #315a83;
+}
+#gift.guest-section {
+  background: linear-gradient(155deg, #edf5fb, #fcfaf4);
+}
+#rsvp.guest-section {
+  background: linear-gradient(165deg, #fcfaf4, #edf5fb);
+}
+.guest-gift-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  align-items: start;
+  gap: 16px;
+  max-width: 760px;
+  margin: 26px auto 0;
+}
+.guest-card,
+#rsvpForm {
+  border: 1px solid var(--guest-border);
+  border-radius: 20px;
+  background: #fffefa;
+  box-shadow: 0 10px 25px #294d7512;
+  padding: clamp(16px, 4vw, 26px);
+}
+.guest-card h3 {
+  margin: 0 0 14px;
+  color: var(--navy);
+  font-size: 17px;
+  font-weight: 600;
+  text-align: center;
+}
+.guest-qr .wedding-gift-qr {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.guest-qr .wedding-gift-qr img {
+  display: block;
+  width: min(168px, 100%);
+  background: white;
+  border: 8px solid white;
+}
+.guest-qr .section-caption { margin: 14px 0 0; }
+.guest-section .button { min-height: 44px; }
+.guest-section .button-primary { background: var(--guest-accent); color: white; }
+.guest-wishes summary { cursor: pointer; }
+.guest-wishes summary::after { content: '+'; margin-inline-start: 10px; }
+.guest-wishes details[open] summary::after { content: '−'; }
+#giftSlipForm {
+  margin: 18px 0 0;
+  padding: 16px 0 0;
+  border: 0;
+  border-top: 1px solid var(--guest-border);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+#giftSlipForm textarea { min-height: 104px; }
+#giftSlipForm input[type="file"] { padding: 8px; }
+#giftSlipForm input[type="file"]::file-selector-button {
+  margin-inline-end: 8px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 7px;
+  background: #e7f0f9;
+  color: var(--navy);
+  cursor: pointer;
+}
+.guest-deadline {
+  width: fit-content;
+  margin: 14px auto 0;
+  padding: 8px 14px;
+  border: 1px solid #e8dcc5;
+  border-radius: 12px;
+  background: #fff8e9;
+  color: #654923;
+  font-size: 13px;
+  text-align: center;
+}
+#rsvpForm { max-width: 520px; margin-top: 20px; }
+#rsvpForm fieldset {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+#rsvpForm fieldset label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid var(--guest-border);
+  border-radius: 9px;
+  color: var(--navy);
+  cursor: pointer;
+}
+#rsvpForm fieldset label:has(:checked) {
+  border-color: #7199bf;
+  background: #eaf3fc;
+}
+#rsvpForm input[type="radio"] { accent-color: var(--guest-accent); }
+.guest-section :is(input, select, textarea, summary, button, a):focus-visible {
+  outline: 2px solid var(--guest-accent);
+  outline-offset: 2px;
+}
+.guest-section [hidden] { display: none !important; }
+@media (max-width: 560px) {
+  .guest-gift-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 390px) {
+  #rsvpForm fieldset { grid-template-columns: 1fr; }
+}

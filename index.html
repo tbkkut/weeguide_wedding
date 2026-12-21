@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600&family=Noto+Sans+Thai:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=wedding-gift-wishes-1">
+  <link rel="stylesheet" href="style.css?v=guest-forms-1">
   <script src="script.js?v=open-envelope-3" defer></script>
 </head>
 <body>
@@ -271,41 +271,49 @@
         </div>
       </section>
 
-      <section class="section paper" id="gift" aria-labelledby="gift-title">
+      <section class="section paper guest-section" id="gift" aria-labelledby="gift-title">
         <div class="content narrow">
           <h2 class="script-heading" id="gift-title">Wedding Gift</h2>
           <p class="section-caption">ร่วมส่งของขวัญแสดงความยินดีให้บ่าวสาว</p>
-          <figure class="venue-qr wedding-gift-qr">
-            <img src="assets/wedding-gift-qr.jpg" width="505" height="503" alt="QR รับเงินสำหรับส่งของขวัญให้บ่าวสาว">
-            <figcaption>ผู้รับ ปวีณ์นุช เผ่าทหาร<br>สแกนผ่านแอปธนาคาร</figcaption>
-          </figure>
-          <p class="section-caption"><a href="assets/wedding-gift-qr.jpg" class="button button-outline" download>บันทึกรูป QR</a></p>
-          <details class="gift-form-panel">
-            <summary class="button button-outline">เขียนคำอวยพร</summary>
-            <form id="giftSlipForm" class="rsvp-form">
-              <label>ชื่อผู้ร่วมอวยพร<input name="wellWisherName" required maxlength="120" autocomplete="name"></label>
-              <label>คำอวยพร<textarea name="wish" rows="4" maxlength="1000" required></textarea></label>
-              <label>แนบรูปสลิปการโอน (ถ้ามี)<input name="slip" type="file" accept="image/jpeg,image/png,image/webp"></label>
-              <p class="small-note">คำอวยพรและสลิปดูได้เฉพาะผู้ดูแล</p>
-              <button type="submit" class="button button-primary">ส่งคำอวยพร</button>
-              <p class="form-success" role="status" hidden>ส่งคำอวยพรแล้ว ขอบคุณครับ ♡</p>
-              <p class="gift-slip-error" role="alert" hidden></p>
-            </form>
-          </details>
+          <div class="guest-gift-layout">
+            <div class="guest-card guest-qr">
+              <h3>ส่งของขวัญผ่าน QR</h3>
+              <figure class="venue-qr wedding-gift-qr">
+                <img src="assets/wedding-gift-qr.jpg" width="505" height="503" alt="QR รับเงินสำหรับส่งของขวัญให้บ่าวสาว">
+                <figcaption>ผู้รับ ปวีณ์นุช เผ่าทหาร<br>สแกนผ่านแอปธนาคาร</figcaption>
+              </figure>
+              <p class="section-caption"><a href="assets/wedding-gift-qr.jpg" class="button button-outline" download>บันทึกรูป QR</a></p>
+            </div>
+            <div class="guest-card guest-wishes">
+              <h3>ส่งคำอวยพร</h3>
+              <details class="gift-form-panel">
+                <summary class="button button-primary">เขียนคำอวยพร</summary>
+                <form id="giftSlipForm" class="rsvp-form">
+                  <label>ชื่อผู้ร่วมอวยพร<input name="wellWisherName" required maxlength="120" autocomplete="name"></label>
+                  <label>คำอวยพร<textarea name="wish" rows="4" maxlength="1000" required></textarea></label>
+                  <label>แนบรูปสลิปการโอน (ถ้ามี)<input name="slip" type="file" accept="image/jpeg,image/png,image/webp"></label>
+                  <p class="small-note">คำอวยพรและสลิปดูได้เฉพาะผู้ดูแล</p>
+                  <button type="submit" class="button button-primary">ส่งคำอวยพร</button>
+                  <p class="form-success" role="status" hidden>ส่งคำอวยพรแล้ว ขอบคุณครับ ♡</p>
+                  <p class="gift-slip-error" role="alert" hidden></p>
+                </form>
+              </details>
+            </div>
+          </div>
         </div>
       </section>
       <script type="module" src="gift.js?v=wishes-1"></script>
 
-      <section class="section paper floral-section" id="rsvp">
+      <section class="section paper floral-section guest-section" id="rsvp" aria-labelledby="rsvp-title">
         <img class="flower section-tr" src="assets/floral-corner.svg" alt="">
         <img class="flower section-bl" src="assets/floral-corner.svg" alt="">
         <div class="content narrow">
-          <h2 class="script-heading">Kindly RSVP</h2>
+          <h2 class="script-heading" id="rsvp-title">Kindly RSVP</h2>
           <p class="section-caption">กรุณาตอบรับคำเชิญเข้าร่วมงานของเรา</p>
-          <p class="section-caption" id="rsvpDeadline">กรุณาตอบรับภายในวันที่ <strong><time datetime="2027-01-14">14 มกราคม 2570</time></strong> เวลา 23:59 น. (เวลาไทย)</p>
+          <p class="guest-deadline" id="rsvpDeadline">กรุณาตอบรับภายในวันที่ <strong><time datetime="2027-01-14">14 มกราคม 2570</time></strong> เวลา 23:59 น. (เวลาไทย)</p>
           <p class="section-caption" id="rsvpClosed" role="status" hidden>ปิดรับคำตอบ RSVP แล้ว ขอบคุณที่สนใจร่วมงานของเราครับ</p>
           <form id="rsvpForm" class="rsvp-form" aria-describedby="rsvpDeadline">
-            <label>ชื่อ - นามสกุล<input name="guestName" required placeholder="กรุณากรอกชื่อ - นามสกุล" maxlength="120"></label>
+            <label>ชื่อ - นามสกุล<input name="guestName" required autocomplete="name" placeholder="กรุณากรอกชื่อ - นามสกุล" maxlength="120"></label>
             <fieldset><legend>การตอบรับ</legend>
               <label><input type="radio" name="attendance" value="yes" checked> ยินดีเข้าร่วมงาน</label>
               <label><input type="radio" name="attendance" value="no"> ไม่สะดวกเข้าร่วมงาน</label>
