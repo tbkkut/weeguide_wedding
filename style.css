@@ -400,7 +400,7 @@
 }
 
 .schedule-timeline {
-  --schedule-marker: 52px;
+  --schedule-marker: 92px;
   position: relative;
   display: grid;
   gap: 14px;
@@ -414,7 +414,7 @@
   position: relative;
   display: grid;
   grid-template-columns: var(--schedule-marker) minmax(0, 1fr);
-  align-items: start;
+  align-items: center;
   gap: 18px;
 }
 
@@ -430,19 +430,30 @@
 
 .schedule-icon {
   position: relative;
-  display: grid;
-  place-items: center;
+  display: block;
   width: var(--schedule-marker);
   aspect-ratio: 1;
-  border: 1px solid var(--gold);
-  border-radius: 50%;
-  background: #f4f9ff;
-  color: var(--navy);
+  border-radius: 18%;
+  background: #fffcf3;
+  box-shadow: 0 0 0 1px #dfd1b4, 0 4px 10px #7d9dbc25;
 }
 
-.schedule-icon svg {
-  width: 34px;
-  height: 34px;
+.schedule-icon::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: inherit;
+  background: url('assets/wedding-ceremony-icons.webp') var(--icon-position) / var(--icon-size) no-repeat;
+  clip-path: polygon(15% 0, 100% 0, 100% 100%, 0 100%, 0 26%, 15% 26%);
+}
+
+.schedule-icon-1 {--icon-size: 317.647% 423.529%; --icon-position: 16.047% 22.727% ; }
+.schedule-icon-2 {--icon-size: 317.647% 423.529%; --icon-position: 83.277% 22.727% ; }
+.schedule-icon-3 {--icon-size: 317.647% 423.529%; --icon-position: 16.047% 60.795% ; }
+.schedule-icon-4 {--icon-size: 317.647% 423.529%; --icon-position: 83.277% 60.795% ; }
+.schedule-icon-5 {--icon-size: 372.414% 496.552%; --icon-position: 50.000% 89.130% ; }
+.schedule-icon-5::before {
+  clip-path: polygon(16% 0, 41% 0, 41% 16%, 58% 16%, 58% 0, 88% 0, 100% 28%, 100% 100%, 0 100%, 0 30%);
 }
 
 .schedule-entry {
@@ -484,16 +495,11 @@
   }
 
   .schedule-timeline {
-    --schedule-marker: 42px;
+    --schedule-marker: 70px;
   }
 
   .schedule-timeline > li {
     gap: 10px;
-  }
-
-  .schedule-icon svg {
-    width: 28px;
-    height: 28px;
   }
 
   .schedule-entry {
