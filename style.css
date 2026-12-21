@@ -916,9 +916,12 @@
 .venue-map {
   display: block;
   width: 100%;
-  height: clamp(190px, 36vw, 280px);
+  overflow: hidden;
   margin: 0 auto 16px;
   border: 1px solid var(--line);
   border-radius: 12px;
   background: #edf5fb;
 }
+
+.venue-map img { display: block; width: 100%; height: auto; }
+.venue-map:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
