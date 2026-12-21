@@ -1,5 +1,4 @@
-const form = document.getElementById('giftSlipForm')
-  ?? document.getElementById('wedding-gift-template')?.content.getElementById('giftSlipForm');
+const form = document.getElementById('giftSlipForm');
 
 async function prepareSlip(file) {
   if (!file || !['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 15_000_000) {

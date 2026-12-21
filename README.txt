@@ -16,9 +16,8 @@ RSVP writes responses to the rsvps collection in the weeguideweddingday Firebase
 Before publishing the website update, review and publish firestore.rules under Firestore > Rules.
 View submitted responses in Firebase Console under Firestore > Data > rsvps.
 
-Wedding Gift stays hidden while the section is inside the wedding-gift-template element.
-Before making it visible, publish firestore.rules and configure access to gift-admin.html.
+Wedding Gift is available on the invitation page. Publish firestore.rules and configure access to gift-admin.html.
 In Firebase Authentication, enable Google sign-in and add the website's host to Authorized domains.
 Sign in once at gift-admin.html, then find the intended administrator's UID under Authentication > Users.
 In Firestore > Data, create a document at giftAdmins/<UID> with the boolean field enabled set to true.
-Confirm that the authorized account can load gift-admin.html before showing the guest form.
+Confirm that the authorized account can load gift-admin.html to review submitted slips.

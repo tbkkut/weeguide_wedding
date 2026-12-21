@@ -92,6 +92,7 @@
         <a href="#story">Our Story</a>
         <a href="#gallery">Gallery</a>
         <a href="#venue">Location</a>
+        <a href="#gift">Wedding Gift</a>
         <a href="#rsvp">RSVP</a>
       </nav>
     </header>
@@ -280,29 +281,27 @@
         </div>
       </section>
 
-      <template id="wedding-gift-template">
-        <section class="section paper" id="gift" aria-labelledby="gift-title">
-          <div class="content narrow">
-            <h2 class="script-heading" id="gift-title">Wedding Gift</h2>
-            <p class="section-caption">ร่วมส่งของขวัญแสดงความยินดีให้บ่าวสาว</p>
-            <figure class="venue-qr wedding-gift-qr">
-              <img src="assets/wedding-gift-qr.jpg" width="505" height="503" alt="QR รับเงินสำหรับส่งของขวัญให้บ่าวสาว">
-              <figcaption>ผู้รับ ปวีณ์นุช เผ่าทหาร<br>สแกนผ่านแอปธนาคาร</figcaption>
-            </figure>
-            <p class="section-caption"><a href="assets/wedding-gift-qr.jpg" class="button button-outline" download>บันทึกรูป QR</a></p>
-            <form id="giftSlipForm" class="rsvp-form">
-              <label>ชื่อผู้โอน<input name="senderName" required maxlength="120" autocomplete="name"></label>
-              <label>จำนวนเงิน (บาท)<input name="amount" type="number" min="0.01" step="0.01" inputmode="decimal" required></label>
-              <label>รูปสลิปการโอน<input name="slip" type="file" accept="image/jpeg,image/png,image/webp" required></label>
-              <p class="small-note">ชื่อผู้โอน ยอดเงิน และรูปสลิปจะใช้สำหรับตรวจยอดของขวัญ และเปิดดูได้เฉพาะผู้ดูแล</p>
-              <button type="submit" class="button button-primary">ส่งสลิป</button>
-              <p class="form-success" role="status" hidden>ส่งสลิปแล้ว ขอบคุณสำหรับของขวัญครับ ♡</p>
-              <p class="gift-slip-error" role="alert" hidden></p>
-            </form>
-          </div>
-        </section>
-      </template>
-      <script type="module" src="gift.js"></script>
+      <section class="section paper" id="gift" aria-labelledby="gift-title">
+        <div class="content narrow">
+          <h2 class="script-heading" id="gift-title">Wedding Gift</h2>
+          <p class="section-caption">ร่วมส่งของขวัญแสดงความยินดีให้บ่าวสาว</p>
+          <figure class="venue-qr wedding-gift-qr">
+            <img src="assets/wedding-gift-qr.jpg" width="505" height="503" alt="QR รับเงินสำหรับส่งของขวัญให้บ่าวสาว">
+            <figcaption>ผู้รับ ปวีณ์นุช เผ่าทหาร<br>สแกนผ่านแอปธนาคาร</figcaption>
+          </figure>
+          <p class="section-caption"><a href="assets/wedding-gift-qr.jpg" class="button button-outline" download>บันทึกรูป QR</a></p>
+          <form id="giftSlipForm" class="rsvp-form">
+            <label>ชื่อผู้โอน<input name="senderName" required maxlength="120" autocomplete="name"></label>
+            <label>จำนวนเงิน (บาท)<input name="amount" type="number" min="0.01" step="0.01" inputmode="decimal" required></label>
+            <label>รูปสลิปการโอน<input name="slip" type="file" accept="image/jpeg,image/png,image/webp" required></label>
+            <p class="small-note">ชื่อผู้โอน ยอดเงิน และรูปสลิปจะใช้สำหรับตรวจยอดของขวัญ และเปิดดูได้เฉพาะผู้ดูแล</p>
+            <button type="submit" class="button button-primary">ส่งสลิป</button>
+            <p class="form-success" role="status" hidden>ส่งสลิปแล้ว ขอบคุณสำหรับของขวัญครับ ♡</p>
+            <p class="gift-slip-error" role="alert" hidden></p>
+          </form>
+        </div>
+      </section>
+      <script type="module" src="gift.js?v=gift-live-1"></script>
 
       <section class="section paper floral-section" id="rsvp">
         <img class="flower section-tr" src="assets/floral-corner.svg" alt="">
