@@ -274,3 +274,19 @@ rsvpForm.addEventListener('submit', async event => {
   }
 });
 
+
+
+// Reveal each section's copy once as it enters the viewport.
+if ('IntersectionObserver' in window) {
+  const textRevealObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('text-revealed');
+      textRevealObserver.unobserve(entry.target);
+    }
+  }, { threshold: 0.18 });
+
+  document.querySelectorAll(
+    'main .content > h2, main .content > h2 + .section-caption, .wedding-family-invite'
+  ).forEach(element => textRevealObserver.observe(element));
+}
