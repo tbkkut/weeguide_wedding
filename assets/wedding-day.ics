@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//WeeGuide Wedding//Wedding Invitation//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:paweenuch-kongkrit-20270117@tbkkut.github.io
+DTSTAMP:20261221T000000Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:Paweenuch & Kongkrit Wedding
+LOCATION:Chonburi Technological College
+DESCRIPTION:First ceremony starts at 07:09 Thailand time.
+URL:https://tbkkut.github.io/weeguide_wedding/
+END:VEVENT
+END:VCALENDAR

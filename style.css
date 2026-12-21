@@ -17,22 +17,59 @@
 .opening{isolation:isolate}
 .opening .intro-center{z-index:3}
 .opening .envelope.is-open{filter:drop-shadow(0 18px 24px #53789e66)}
-.envelope.is-open .wax { transition: opacity .18s ease-out; }
-.envelope.is-open .envelope-flap {
-  transition: transform .63s ease-in-out .15s, z-index 0s linear .47s;
+.envelope-back { background: #658bb3; }
+.envelope-front {
+  background:
+    linear-gradient(146deg, transparent 49.5%, #eff8ff88 50%, transparent 50.8%),
+    linear-gradient(214deg, transparent 49.5%, #eff8ff88 50%, transparent 50.8%),
+    linear-gradient(180deg, #769cc3, #b7d3ec 88%);
 }
-.envelope.is-open .letter {
-  transform: translateY(calc(-100% - 20px));
-  transition: transform .9s cubic-bezier(.22, .61, .36, 1) .78s;
+.envelope-flap {
+  background: linear-gradient(165deg, #b4d0e9, #739ac1);
 }
-
-.opening.is-opening .opening-names,
-.opening.is-opening .divider-art,
-.opening.is-opening .opening-subtitle,
-.opening.is-opening #openButton,
-.opening.is-opening .tap-hint {
-  opacity: 0;
-  transition: opacity .4s ease;
+.envelope .wax {
+  background: radial-gradient(circle at 34% 25%, #f0f7fc, #a4b8ca 74%);
+  border-color: #e9f3fb;
+  color: #2b4e74;
+  box-shadow: 0 3px 9px #2e507c62, inset 0 0 0 2px #f6fbff99;
+}
+.envelope-bow {
+  position: absolute;
+  z-index: 6;
+  top: calc(50% + 15px);
+  left: 50%;
+  width: 49px;
+  height: 28px;
+  transform: translateX(-50%);
+  transition: opacity .4s;
+}
+.envelope-bow i {
+  position: absolute;
+  top: 1px;
+  width: 23px;
+  height: 11px;
+  border: 2px solid #eff8ff;
+  box-shadow: 0 1px 3px #3b648956;
+}
+.envelope-bow i:first-child { left: 1px; border-radius: 60% 40% 30% 60%; transform: rotate(22deg); }
+.envelope-bow i:nth-child(2) { right: 1px; border-radius: 40% 60% 60% 30%; transform: rotate(-22deg); }
+.envelope-bow b {
+  position: absolute;
+  top: 9px;
+  left: 17px;
+  width: 15px;
+  height: 20px;
+  border: solid #eff8ff;
+  border-width: 0 2px;
+  border-radius: 45%;
+}
+.envelope.is-open .envelope-bow { opacity: 0; }
+.opening.wow-opening .intro-center { animation: wowIntroSwell 3.3s ease-in-out both; }
+@keyframes wowIntroSwell {
+  0%,12% { transform: scale(1); }
+  40% { transform: scale(1.022); }
+  68% { transform: scale(.99); }
+  100% { transform: scale(1.035); }
 }
 .wow-overlay{position:fixed;inset:0;z-index:100;pointer-events:none;overflow:hidden;contain:layout style paint}
 .wow-flare{
@@ -95,14 +132,15 @@
   55%{opacity:1;transform:translate(-50%,-50%) translate(var(--dx),var(--dy)) scale(1.15) rotate(45deg)}
   100%{opacity:0;transform:translate(-50%,-50%) translate(calc(var(--dx) * 1.1),calc(var(--dy) - 30px)) scale(.5) rotate(90deg)}
 }
-.opening.wow-transition{opacity:0;transition:opacity .95s ease}
+.opening.wow-transition{opacity:0;transform:scale(1.045);filter:blur(13px);transition:opacity .95s,transform .95s,filter .95s}
 @media(max-width:520px){.wow-flower{filter:drop-shadow(0 4px 5px #517da330)}}
 @media(prefers-reduced-motion:reduce){
   .wow-flare,.wow-ring,.wow-flower,.wow-petal,.wow-glitter{animation:none!important}
   .wow-overlay{display:none!important}
   .envelope.is-open .envelope-flap,.envelope.is-open .letter,.envelope.is-open .wax{transition:none}
-  .opening.is-opening .intro-center > * { transition: none; }
-  .opening.wow-transition{transition:none}
+  .envelope-bow { transition: none; }
+  .opening.wow-opening .intro-center { animation: none; }
+  .opening.wow-transition{transition:none;filter:none;transform:none}
 }
 
 /* Wedding soundtrack control — displayed after opening the invitation */
@@ -111,6 +149,35 @@
 .music-toggle:focus-visible{outline:3px solid #87b1e0;outline-offset:3px}
 
 .hero-photo img { object-position: 56% 12%; }
+
+.wedding-calendar {
+  max-width: 370px;
+  margin: 0 auto 30px;
+  padding: 18px clamp(8px, 4vw, 24px);
+  text-align: center;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 6px 14px #7d9dbc24;
+}
+.wedding-calendar table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+.wedding-calendar caption { font: 600 23px 'Playfair Display', serif; margin-bottom: 10px; }
+.wedding-calendar th { color: var(--blue); font-size: 12px; font-weight: 600; }
+.wedding-calendar th, .wedding-calendar td { height: 34px; padding: 0; }
+.wedding-calendar td { font-size: 14px; font-variant-numeric: tabular-nums; }
+.wedding-calendar time {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  background: #e6f0fb;
+  font-weight: 600;
+}
+.wedding-calendar .button { display: inline-block; margin-top: 12px; }
+.wedding-gift-qr { max-width: 290px; margin-inline: auto; }
+.wedding-gift-qr img { width: 100%; }
 
 .story .polaroids img {
   aspect-ratio: 1;
@@ -316,8 +383,8 @@
 }
 
 .schedule-icon svg {
-  width: 26px;
-  height: 26px;
+  width: 34px;
+  height: 34px;
 }
 
 .schedule-entry {
@@ -367,8 +434,8 @@
   }
 
   .schedule-icon svg {
-    width: 22px;
-    height: 22px;
+    width: 28px;
+    height: 28px;
   }
 
   .schedule-entry {

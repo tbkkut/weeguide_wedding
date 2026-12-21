@@ -111,20 +111,20 @@ function openInvitation() {
   startWeddingMusic();
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   openButton.disabled = true;
-  opening.classList.add('is-opening');
   envelope.classList.add('is-open');
   if (!reduceMotion) {
-    window.setTimeout(floralBloomBurst, 1050);
+    opening.classList.add('wow-opening');
+    floralBloomBurst();
   }
   window.setTimeout(() => {
     opening.classList.add('wow-transition');
-  }, reduceMotion ? 200 : 2750);
+  }, reduceMotion ? 200 : 2650);
   window.setTimeout(() => {
     opening.hidden = true;
     opening.style.display = 'none';
     website.hidden = false;
     window.scrollTo({top:0,behavior:'instant'});
-  }, reduceMotion ? 250 : 3700);
+  }, reduceMotion ? 250 : 3550);
 }
 openButton.addEventListener('click', openInvitation);
 envelope.addEventListener('click', openInvitation);

@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600&family=Noto+Sans+Thai:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=envelope-open-3">
-  <script src="script.js?v=envelope-open-3" defer></script>
+  <link rel="stylesheet" href="style.css?v=wedding-details-1">
+  <script src="script.js?v=wedding-details-1" defer></script>
 </head>
 <body>
   <audio id="weddingMusic" loop preload="none" src="wedding-music.mp3"></audio>
@@ -32,6 +32,7 @@
         <div class="envelope-front"></div>
         <div class="envelope-flap"></div>
         <div class="wax">P&amp;K</div>
+        <span class="envelope-bow" aria-hidden="true"><i></i><i></i><b></b></span>
       </button>
       <button id="openButton" class="button button-primary" type="button">OPEN INVITATION ♡</button>
       <p class="tap-hint">TAP TO OPEN YOUR INVITATION</p>
@@ -86,6 +87,21 @@
         <div class="content narrow">
           <h2 class="script-heading">Our Special Day</h2>
           <p class="section-caption">นับถอยหลังสู่วันสำคัญของเรา</p>
+          <div class="wedding-calendar">
+            <table>
+              <caption>January 2027</caption>
+              <thead><tr><th scope="col">อา.</th><th scope="col">จ.</th><th scope="col">อ.</th><th scope="col">พ.</th><th scope="col">พฤ.</th><th scope="col">ศ.</th><th scope="col">ส.</th></tr></thead>
+              <tbody>
+              <tr><td></td><td></td><td></td><td></td><td></td><td>1</td><td>2</td></tr>
+              <tr><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td></tr>
+              <tr><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td></tr>
+              <tr><td><time datetime="2027-01-17" aria-label="17 มกราคม วันแต่งงาน">17</time></td><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td></tr>
+              <tr><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td></tr>
+              <tr><td>31</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              </tbody>
+            </table>
+            <a class="button button-outline" href="assets/wedding-day.ics" download>เพิ่มวันงานลงปฏิทิน</a>
+          </div>
           <div class="countdown" aria-label="นับถอยหลังวันแต่งงาน">
             <div><strong id="days">--</strong><span>DAYS</span></div>
             <div><strong id="hours">--</strong><span>HOURS</span></div>
@@ -107,7 +123,11 @@
             <li>
               <span class="schedule-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M4 10h16a8 8 0 0 1-16 0Zm2 0a6 6 0 0 1 12 0m-8 8-1 3h6l-1-3m-3-14h2"/>
+                  <path fill="#e1ad56" stroke="none" d="M8 18h8l2 3H6z"/>
+                  <path fill="#30496a" stroke="none" d="M3 10h18v2a9 8 0 0 1-18 0z"/>
+                  <ellipse cx="12" cy="10" rx="9" ry="2" fill="#e8ba63" stroke="none"/>
+                  <path fill="#adc3a2" stroke="none" d="M11 10C7 10 5 7 4 5c4 0 7 1 8 4 1-3 4-4 8-4-1 3-4 5-8 5z"/>
+                  <path fill="#f3a9b0" stroke="none" d="M12 9C8 7 8 4 12 2c4 2 4 5 0 7z"/>
                 </svg>
               </span>
               <div class="schedule-entry"><time datetime="07:09">07:09 น.</time><h3>พิธีสงฆ์</h3></div>
@@ -115,7 +135,10 @@
             <li>
               <span class="schedule-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M3 14h18l-3 4H6l-3-4Zm9 4v3m-4 0h8M6 14l5-10 5 10m-8-4h6m4 4V6m0 4 3-3m-3 1-2-3"/>
+                  <path fill="#a27337" stroke="none" d="M4 15h16l-3 4h-4v2h3v1H8v-1h3v-2H7z"/>
+                  <path fill="#548269" stroke="none" d="M2 15 7 6l3 5 3-9 5 10 3-6 2 9z"/>
+                  <path stroke="#f0d089" stroke-width="1" d="m5 13 2-4m5 3 1-5m5 7 2-3M5 16h14"/>
+                  <circle cx="8" cy="14" r="1.3" fill="#efadb4" stroke="none"/><circle cx="15" cy="13" r="1.3" fill="#f6c7ce" stroke="none"/>
                 </svg>
               </span>
               <div class="schedule-entry"><time datetime="08:39">08:39 น.</time><h3>พิธีแห่ขันหมาก</h3></div>
@@ -123,8 +146,11 @@
             <li>
               <span class="schedule-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="14" r="6"/>
-                  <path d="m8 6 2-3h4l2 3-4 3-4-3Z"/>
+                  <path fill="#6692b9" stroke="none" d="M4 4h16l2 11H2z"/>
+                  <path fill="#c4daec" stroke="none" d="M5 6h14l1 8H4z"/>
+                  <path fill="#8eb2d1" stroke="none" d="M2 15h20v4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/>
+                  <circle cx="9" cy="14" r="3" stroke="#b88230"/><circle cx="15" cy="14" r="3" stroke="#d39b43"/>
+                  <path stroke="#fff9e8" d="M5 18h14"/>
                 </svg>
               </span>
               <div class="schedule-entry"><time datetime="09:09">09:09 น.</time><h3>พิธีสู่ขอและรับไหว้</h3></div>
@@ -132,7 +158,9 @@
             <li>
               <span class="schedule-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M3 12c3 0 4-2 6-5 2-3 7-3 9 0s0 7-4 7c-2 0-4-1-6-1H3l2-1m7-1c-2-1-1-4 1-4 2 0 3 2 1 3m4 7c-1 1-2 2-2 3a2 2 0 0 0 4 0c0-1-1-2-2-3Z"/>
+                  <path fill="#d4a345" stroke="none" d="M3 13h18l-3 4h-4v3h4v2H6v-2h4v-3H6z"/>
+                  <path fill="#ffefcf" stroke="#bd8a46" stroke-width="1" d="M3 12c4 0 4-2 7-5 3-4 8-4 10 0 2 4-2 7-6 6-6-1-6 1-11-1z"/>
+                  <path stroke="#cf9a5e" stroke-width="1" d="M12 10c-1-2 1-4 3-3s2 3 0 4"/>
                 </svg>
               </span>
               <div class="schedule-entry"><time datetime="09:39">09:39 น.</time><h3>พิธีรดน้ำสังข์</h3></div>
@@ -140,8 +168,11 @@
             <li>
               <span class="schedule-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="5"/>
-                  <path d="M2 4v5a2 2 0 0 0 4 0V4M4 4v16m17 0V4c-2 2-3 5-3 8h3"/>
+                  <ellipse cx="12" cy="20" rx="10" ry="2" fill="#b8cce0" stroke="none"/>
+                  <path fill="#a8c3de" stroke="none" d="M4 10h16l2 9c-5 3-15 3-20 0z"/>
+                  <ellipse cx="12" cy="10" rx="9" ry="4" fill="#edf5fb" stroke="none"/>
+                  <ellipse cx="12" cy="10" rx="5" ry="2.3" fill="#deaf5f" stroke="none"/>
+                  <path stroke="#698e73" stroke-width="1" d="m9 10 2-2 2 2 2-2M7 15l-1 4m6-4v5m5-5 1 4"/>
                 </svg>
               </span>
               <div class="schedule-entry"><time datetime="11:00">11:00 น.</time><h3>ร่วมรับประทานอาหาร</h3></div>
@@ -209,6 +240,20 @@
           </div>
         </div>
       </section>
+
+      <template id="wedding-gift-template">
+        <section class="section paper" id="gift" aria-labelledby="gift-title">
+          <div class="content narrow">
+            <h2 class="script-heading" id="gift-title">Wedding Gift</h2>
+            <p class="section-caption">ร่วมส่งของขวัญแสดงความยินดีให้บ่าวสาว</p>
+            <figure class="venue-qr wedding-gift-qr">
+              <!-- Add the couple's verified bank QR before publishing this section. -->
+              <img alt="QR สำหรับโอนของขวัญให้บ่าวสาว">
+              <figcaption></figcaption>
+            </figure>
+          </div>
+        </section>
+      </template>
 
       <section class="section paper floral-section" id="rsvp">
         <img class="flower section-tr" src="assets/floral-corner.svg" alt="">
