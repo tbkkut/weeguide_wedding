@@ -32,38 +32,39 @@ form?.addEventListener('submit', async event => {
   const button = form.querySelector('button[type="submit"]');
   if (button.disabled) return;
   const data = new FormData(form);
-  const senderName = String(data.get('senderName')).trim();
-  const amount = String(data.get('amount'));
-  const amountSatang = Math.round(Number(amount) * 100);
+  const wellWisherName = String(data.get('wellWisherName')).trim();
+  const wish = String(data.get('wish')).trim();
+  const slipFile = data.get('slip');
   const errorMessage = form.querySelector('[role="alert"]');
 
-  if (!senderName || !/^\d+(?:\.\d{1,2})?$/.test(amount) || amountSatang < 1 || amountSatang > 100_000_000) {
-    errorMessage.textContent = 'กรุณาระบุชื่อผู้โอนและจำนวนเงินให้ถูกต้อง';
+  if (!wellWisherName || wellWisherName.length > 120 || !wish || wish.length > 1000) {
+    errorMessage.textContent = 'กรุณากรอกชื่อผู้ร่วมอวยพรและคำอวยพร';
     errorMessage.hidden = false;
     return;
   }
 
   errorMessage.hidden = true;
   button.disabled = true;
-  button.textContent = 'กำลังส่งสลิป…';
+  button.textContent = 'กำลังส่งคำอวยพร…';
   try {
-    const slip = await prepareSlip(data.get('slip'));
+    const slip = slipFile?.name ? await prepareSlip(slipFile) : null;
     const [{ db }, { addDoc, Bytes, collection, serverTimestamp }] = await Promise.all([
       import('./rsvp.js'),
       import('https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore-lite.js')
     ]);
     await addDoc(collection(db, 'weddingGifts'), {
-      senderName, amountSatang, slip: Bytes.fromUint8Array(slip), submittedAt: serverTimestamp()
+      wellWisherName, wish, submittedAt: serverTimestamp(),
+      ...(slip ? { slip: Bytes.fromUint8Array(slip) } : {})
     });
     form.reset();
-    button.textContent = 'ส่งสลิปแล้ว';
+    button.textContent = 'ส่งคำอวยพรแล้ว';
     form.querySelector('[role="status"]').hidden = false;
   } catch (error) {
     errorMessage.textContent = error instanceof Error && !error.code && /[ก-๙]/.test(error.message)
       ? error.message
-      : 'ส่งสลิปไม่สำเร็จ กรุณาลองใหม่อีกครั้ง';
+      : 'ส่งคำอวยพรไม่สำเร็จ กรุณาลองใหม่อีกครั้ง';
     errorMessage.hidden = false;
-    button.textContent = 'ส่งสลิป';
+    button.textContent = 'ส่งคำอวยพร';
     button.disabled = false;
   }
 });

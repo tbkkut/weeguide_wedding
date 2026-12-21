@@ -23,7 +23,7 @@ async function loadGifts(after) {
   const version = ++requestVersion;
   refresh.disabled = true;
   next.disabled = true;
-  status.textContent = 'กำลังโหลดสลิป…';
+  status.textContent = 'กำลังโหลดรายการ…';
 
   try {
     const page = query(collection(db, 'weddingGifts'), orderBy('submittedAt', 'desc'),
@@ -36,26 +36,31 @@ async function loadGifts(after) {
       const card = document.createElement('article');
       card.className = 'rsvp-form';
       const heading = document.createElement('h2');
-      heading.textContent = data.senderName;
-      const amount = document.createElement('p');
-      amount.textContent = currency.format(data.amountSatang / 100);
-      const slip = document.createElement('img');
-      slip.alt = 'สลิปการโอน';
-      slip.loading = 'lazy';
-      slip.src = 'data:image/jpeg;base64,' + data.slip.toBase64();
-      card.append(heading, amount, slip);
+      heading.textContent = data.wellWisherName ?? data.senderName;
+      card.append(heading);
+      const message = document.createElement('p');
+      message.className = 'gift-admin-wish';
+      message.textContent = data.wish ?? currency.format(data.amountSatang / 100);
+      card.append(message);
+      if (data.slip) {
+        const slip = document.createElement('img');
+        slip.alt = 'สลิปการโอน';
+        slip.loading = 'lazy';
+        slip.src = 'data:image/jpeg;base64,' + data.slip.toBase64();
+        card.append(slip);
+      }
       list.append(card);
     }
     cursor = result.docs.at(-1) ?? null;
     next.hidden = result.size < 10;
-    status.textContent = list.childElementCount ? 'รายการสลิปที่ได้รับ' : 'ยังไม่มีสลิป';
+    status.textContent = list.childElementCount ? 'คำอวยพรและสลิปที่ได้รับ' : 'ยังไม่มีคำอวยพรหรือสลิป';
   } catch (error) {
     if (version !== requestVersion) return;
     list.replaceChildren();
     next.hidden = true;
     status.textContent = error.code === 'permission-denied'
-      ? 'บัญชีนี้ยังไม่ได้รับสิทธิ์ดูสลิป'
-      : 'โหลดสลิปไม่สำเร็จ กรุณาลองใหม่';
+      ? 'บัญชีนี้ยังไม่ได้รับสิทธิ์ดูคำอวยพรและสลิป'
+      : 'โหลดรายการไม่สำเร็จ กรุณาลองใหม่';
   } finally {
     if (version === requestVersion) {
       refresh.disabled = false;
@@ -74,7 +79,7 @@ onAuthStateChanged(auth, user => {
   signOutButton.hidden = !user;
   refresh.hidden = !user;
   if (user) loadGifts();
-  else status.textContent = 'ลงชื่อเข้าใช้เพื่อดูสลิป';
+  else status.textContent = 'ลงชื่อเข้าใช้เพื่อดูคำอวยพรและสลิป';
 });
 
 signIn.addEventListener('click', async () => {

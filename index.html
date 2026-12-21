@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600&family=Noto+Sans+Thai:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=wedding-family-theme-4">
+  <link rel="stylesheet" href="style.css?v=wedding-gift-wishes-1">
   <script src="script.js?v=open-envelope-3" defer></script>
 </head>
 <body>
@@ -98,7 +98,7 @@
     </header>
 
     <main>
-      <section class="hero floral-section" id="home" aria-label="ภาพคู่บ่าวสาว" style="grid-template-columns: 1fr">
+      <section class="hero floral-section" id="home" aria-label="ภาพคู่บ่าวสาว">
         <div class="hero-photo">
           <img src="assets/wedding-hero.webp" width="1600" height="1067" alt="ภาพคู่บ่าวสาวริมทะเลพร้อมช่อดอกไม้สีฟ้าและขาว">
         </div>
@@ -280,18 +280,21 @@
             <figcaption>ผู้รับ ปวีณ์นุช เผ่าทหาร<br>สแกนผ่านแอปธนาคาร</figcaption>
           </figure>
           <p class="section-caption"><a href="assets/wedding-gift-qr.jpg" class="button button-outline" download>บันทึกรูป QR</a></p>
-          <form id="giftSlipForm" class="rsvp-form">
-            <label>ชื่อผู้โอน<input name="senderName" required maxlength="120" autocomplete="name"></label>
-            <label>จำนวนเงิน (บาท)<input name="amount" type="number" min="0.01" step="0.01" inputmode="decimal" required></label>
-            <label>รูปสลิปการโอน<input name="slip" type="file" accept="image/jpeg,image/png,image/webp" required></label>
-            <p class="small-note">ชื่อผู้โอน ยอดเงิน และรูปสลิปจะใช้สำหรับตรวจยอดของขวัญ และเปิดดูได้เฉพาะผู้ดูแล</p>
-            <button type="submit" class="button button-primary">ส่งสลิป</button>
-            <p class="form-success" role="status" hidden>ส่งสลิปแล้ว ขอบคุณสำหรับของขวัญครับ ♡</p>
-            <p class="gift-slip-error" role="alert" hidden></p>
-          </form>
+          <details class="gift-form-panel">
+            <summary class="button button-outline">เขียนคำอวยพร</summary>
+            <form id="giftSlipForm" class="rsvp-form">
+              <label>ชื่อผู้ร่วมอวยพร<input name="wellWisherName" required maxlength="120" autocomplete="name"></label>
+              <label>คำอวยพร<textarea name="wish" rows="4" maxlength="1000" required></textarea></label>
+              <label>แนบรูปสลิปการโอน (ถ้ามี)<input name="slip" type="file" accept="image/jpeg,image/png,image/webp"></label>
+              <p class="small-note">คำอวยพรและสลิปดูได้เฉพาะผู้ดูแล</p>
+              <button type="submit" class="button button-primary">ส่งคำอวยพร</button>
+              <p class="form-success" role="status" hidden>ส่งคำอวยพรแล้ว ขอบคุณครับ ♡</p>
+              <p class="gift-slip-error" role="alert" hidden></p>
+            </form>
+          </details>
         </div>
       </section>
-      <script type="module" src="gift.js?v=gift-live-1"></script>
+      <script type="module" src="gift.js?v=wishes-1"></script>
 
       <section class="section paper floral-section" id="rsvp">
         <img class="flower section-tr" src="assets/floral-corner.svg" alt="">
