@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600&family=Noto+Sans+Thai:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=blue-envelope-photo-2">
-  <script src="script.js?v=photo-envelope-2" defer></script>
+  <link rel="stylesheet" href="style.css?v=open-envelope-4">
+  <script src="script.js?v=open-envelope-3" defer></script>
 </head>
 <body>
   <audio id="weddingMusic" loop preload="none" src="wedding-music.mp3"></audio>
@@ -29,9 +29,11 @@
       <button class="envelope" id="envelope" aria-label="เปิดซองการ์ดแต่งงาน" type="button">
         <span class="envelope-paper" aria-hidden="true">
           <span class="envelope-back"></span>
-          <span class="letter"><img src="assets/wedding-hero.webp" width="1600" height="1067" alt=""></span>
-          <span class="envelope-front"></span>
           <span class="envelope-flap"></span>
+          <span class="invitation-insert insert-landscape"><img src="assets/wedding-hero.webp" alt="" loading="eager"></span>
+          <span class="invitation-insert insert-portrait"><img src="assets/love-gallery-01.webp" alt="" loading="eager"></span>
+          <span class="invitation-insert insert-date"><span class="date-save">Save</span><span class="date-the">the</span><span class="date-save">Date</span><span class="date-rule"></span><span class="date-number">17 . 01 . 2027</span></span>
+          <span class="envelope-front"></span>
           <svg class="envelope-sprig" viewBox="0 0 110 126" fill="none">
             <path d="M102 120Q62 77 15 15M93 109Q65 65 55 17M85 101Q51 84 16 74M72 85Q47 57 49 37M68 78Q56 54 61 45M58 66Q36 45 22 44M76 90Q69 64 83 54" stroke="#967c50" stroke-width="1.7" stroke-linecap="round"/>
             <g fill="#f5e8ce" stroke="#c4a67c" stroke-width=".7">
@@ -53,7 +55,13 @@
           <span class="envelope-photo envelope-photo-latest" id="envelopePhoto">
             <img src="assets/wedding-envelope-pk.webp" alt="" width="1536" height="1024">
           </span>
+          <span class="envelope-photo envelope-photo-seal">
+            <img src="assets/wedding-envelope-pk.webp" alt="" width="1536" height="1024">
+          </span>
+          <img class="envelope-florals envelope-florals-left" src="assets/floral-corner.svg" alt="">
+          <img class="envelope-florals envelope-florals-right" src="assets/floral-corner.svg" alt="">
         </span>
+        <img class="envelope-open-art" src="assets/wedding-open-card.webp" width="1254" height="1254" alt="" aria-hidden="true">
       </button>
       <button id="openButton" class="button button-primary" type="button">OPEN INVITATION ♡</button>
       <p class="tap-hint">TAP TO OPEN YOUR INVITATION</p>

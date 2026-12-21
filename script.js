@@ -44,7 +44,7 @@ weddingMusic.addEventListener('error', () => {
 function floralBloomBurst() {
   const box = envelope.getBoundingClientRect();
   const x = box.left + box.width / 2;
-  const y = box.top + box.height * .48;
+  const y = box.top + box.height * .77;
   const vw = window.innerWidth;
   const vh = window.innerHeight;
   const compact = vw < 600;
