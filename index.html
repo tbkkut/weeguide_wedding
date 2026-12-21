@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600&family=Noto+Sans+Thai:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=wedding-details-1">
-  <script src="script.js?v=wedding-details-1" defer></script>
+  <link rel="stylesheet" href="style.css?v=seal-calendar-1">
+  <script src="script.js?v=seal-calendar-1" defer></script>
 </head>
 <body>
   <audio id="weddingMusic" loop preload="none" src="wedding-music.mp3"></audio>
@@ -31,7 +31,7 @@
         <div class="letter"><span>THE WEDDING OF</span><strong>Paweenuch<br>&amp; Kongkrit</strong><small>17 JANUARY 2027</small></div>
         <div class="envelope-front"></div>
         <div class="envelope-flap"></div>
-        <div class="wax">P&amp;K</div>
+        <div class="wax" aria-hidden="true"><span>P<span class="wax-ampersand">&amp;</span>K</span></div>
         <span class="envelope-bow" aria-hidden="true"><i></i><i></i><b></b></span>
       </button>
       <button id="openButton" class="button button-primary" type="button">OPEN INVITATION ♡</button>
@@ -95,7 +95,17 @@
               <tr><td></td><td></td><td></td><td></td><td></td><td>1</td><td>2</td></tr>
               <tr><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td></tr>
               <tr><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td></tr>
-              <tr><td><time datetime="2027-01-17" aria-label="17 มกราคม วันแต่งงาน">17</time></td><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td></tr>
+              <tr>
+                <td>
+                  <time class="calendar-wedding-day" datetime="2027-01-17" aria-label="17 มกราคม วันแต่งงาน">
+                    <svg class="calendar-heart" viewBox="0 0 44 40" aria-hidden="true">
+                      <path pathLength="1" d="M22 9C17 1 4 2 3 12C2 22 13 29 22 36C32 29 43 21 41 12C39 2 28 1 22 9Z"/>
+                    </svg>
+                    17
+                  </time>
+                </td>
+                <td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td>
+              </tr>
               <tr><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td></tr>
               <tr><td>31</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
               </tbody>

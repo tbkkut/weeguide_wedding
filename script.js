@@ -129,6 +129,17 @@ function openInvitation() {
 openButton.addEventListener('click', openInvitation);
 envelope.addEventListener('click', openInvitation);
 
+const calendarDay = document.querySelector('.calendar-wedding-day');
+if (calendarDay && 'IntersectionObserver' in window) {
+  calendarDay.classList.add('calendar-heart-pending');
+  const calendarObserver = new IntersectionObserver(([entry], observer) => {
+    if (entry.intersectionRatio < .75) return;
+    calendarDay.classList.replace('calendar-heart-pending', 'calendar-heart-draw');
+    observer.disconnect();
+  }, { threshold: .75 });
+  calendarObserver.observe(calendarDay);
+}
+
 function updateCountdown() {
   const delta = Math.max(0, WEDDING_DATE.getTime() - Date.now());
   const values = {

@@ -28,11 +28,26 @@
   background: linear-gradient(165deg, #b4d0e9, #739ac1);
 }
 .envelope .wax {
-  background: radial-gradient(circle at 34% 25%, #f0f7fc, #a4b8ca 74%);
-  border-color: #e9f3fb;
-  color: #2b4e74;
-  box-shadow: 0 3px 9px #2e507c62, inset 0 0 0 2px #f6fbff99;
+  width: 62px;
+  height: 62px;
+  top: calc(50% - 31px);
+  left: calc(50% - 31px);
+  border: 1px solid #b59661;
+  background: radial-gradient(circle at 32% 24%, #fffcf0 12%, #e6d4aa 64%, #b39057);
+  color: #664721;
+  box-shadow: 0 4px 10px #24486e68, inset 0 0 0 2px #f9eac4, inset 0 -3px 5px #87633466;
+  font: 29px/1 'Great Vibes', cursive;
+  text-shadow: 0 1px 0 #fff8db;
 }
+.wax::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 3px double #a58650;
+  border-radius: 50%;
+}
+.wax > span { position: relative; padding-right: 2px; }
+.wax-ampersand { margin-inline: 1px; font-size: .75em; }
 .envelope-bow {
   position: absolute;
   z-index: 6;
@@ -165,15 +180,39 @@
 .wedding-calendar th { color: var(--blue); font-size: 12px; font-weight: 600; }
 .wedding-calendar th, .wedding-calendar td { height: 34px; padding: 0; }
 .wedding-calendar td { font-size: 14px; font-variant-numeric: tabular-nums; }
-.wedding-calendar time {
+.calendar-wedding-day {
+  position: relative;
   display: inline-grid;
   place-items: center;
   width: 30px;
   height: 30px;
-  border: 1px solid var(--gold);
-  border-radius: 50%;
-  background: #e6f0fb;
   font-weight: 600;
+  color: var(--navy);
+}
+.calendar-heart {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 37px;
+  height: 34px;
+  transform: translate(-50%, -50%) rotate(-8deg);
+  fill: none;
+  stroke: #a47439;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .calendar-heart-pending path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+  .calendar-heart-draw path {
+    animation: draw-calendar-heart 1.25s ease-out both;
+  }
+  @keyframes draw-calendar-heart {
+    from { stroke-dasharray: 1; stroke-dashoffset: 1; }
+    to { stroke-dasharray: 1; stroke-dashoffset: 0; }
+  }
 }
 .wedding-calendar .button { display: inline-block; margin-top: 12px; }
 .wedding-gift-qr { max-width: 290px; margin-inline: auto; }
